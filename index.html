@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>外业调查相机 | GeoSurvey Camera</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <h1>GeoSurvey 外业调查相机</h1>
+      <p>面向林业 / 国土 / 农田水利的专业外业采集工具</p>
+    </div>
+    <div class="header-actions">
+      <button id="startCamera">启动相机</button>
+      <select id="modeSelect">
+        <option value="single">单拍模式（单对象一图）</option>
+        <option value="burst">要素连拍模式（一事多图）</option>
+      </select>
+      <button id="beginBurst" title="开启要素连拍">开启要素</button>
+      <button id="endBurst" disabled title="结束要素">结束要素</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="map-panel">
+      <div class="panel-header">
+        <h2>主地图（支持 WMTS / XYZ / 天地图）</h2>
+        <div class="layer-controls">
+          <select id="baseLayerPicker"></select>
+          <button id="addXYZ">添加 XYZ</button>
+          <button id="addWMTS">添加 WMTS</button>
+          <button id="addTDT">添加天地图</button>
+        </div>
+      </div>
+      <div id="map" aria-label="地图"></div>
+    </section>
+
+    <section class="camera-panel">
+      <div class="camera-view">
+        <video id="camera" autoplay playsinline></video>
+        <canvas id="overlay" aria-label="HUD"></canvas>
+        <div class="hud">
+          <div class="hud-row">
+            <span>经纬度：<strong id="position">--</strong></span>
+            <span>海拔：<strong id="altitude">--</strong></span>
+            <span>精度：<strong id="accuracy">--</strong></span>
+          </div>
+          <div class="hud-row">
+            <span>方位角：<strong id="heading">--</strong></span>
+            <span>俯仰：<strong id="pitch">--</strong></span>
+            <span>横滚：<strong id="roll">--</strong></span>
+          </div>
+        </div>
+        <div class="crosshair" aria-hidden="true"></div>
+      </div>
+      <div class="controls">
+        <button id="capture" disabled>拍照并保存</button>
+        <label class="field">
+          项目名称
+          <input id="projectName" type="text" placeholder="如：松林调查 2024" />
+        </label>
+        <div class="field">
+          <label for="customFields">自定义调查字段</label>
+          <div id="customFields" class="custom-field-list"></div>
+          <button id="addField">新增字段</button>
+        </div>
+        <div class="field">
+          <label for="watermarkFields">水印示例</label>
+          <p class="hint">水印包含项目、时间、经纬度、方位/俯仰/横滚以及自定义字段</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section class="data-panel">
+    <div class="panel-header">
+      <h2>采集数据</h2>
+      <div>
+        <button id="exportGeoJSON">导出 GeoJSON</button>
+        <button id="exportCSV">导出 CSV</button>
+      </div>
+    </div>
+    <div id="records" class="record-list"></div>
+  </section>
+
+  <template id="fieldTemplate">
+    <div class="custom-field-item">
+      <input class="field-name" placeholder="字段名（如：地类）" />
+      <select class="field-type">
+        <option value="text">文本</option>
+        <option value="number">数字</option>
+        <option value="select">下拉</option>
+      </select>
+      <input class="field-options" placeholder="下拉选项，用逗号分隔" />
+      <input class="field-value" placeholder="填写该字段的值" />
+      <button class="remove-field">删除</button>
+    </div>
+  </template>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
