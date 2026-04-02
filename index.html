@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>外业调查相机 GIS Web App</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@9.2.4/ol.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>外业调查相机</h1>
+    <div class="topbar-actions">
+      <button id="openSettings">字段设置</button>
+      <button id="exportGeojson">导出 GeoJSON</button>
+      <button id="exportCsv">导出 CSV</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="map-wrap">
+      <div id="map"></div>
+      <div class="map-tools">
+        <label>底图
+          <select id="basemapSelect">
+            <option value="tiandituVec">天地图矢量</option>
+            <option value="tiandituImg">天地图影像</option>
+            <option value="xyz">XYZ(OpenStreetMap)</option>
+            <option value="wmts">WMTS(示例)</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <section class="camera-wrap">
+      <div class="camera-header">
+        <label>拍摄模式
+          <select id="captureMode">
+            <option value="single">单拍模式（一对象一图）</option>
+            <option value="series">要素连拍模式（一事多图）</option>
+          </select>
+        </label>
+        <input id="seriesId" placeholder="连拍要素ID（仅连拍模式）" />
+      </div>
+
+      <div class="camera-stage">
+        <video id="video" autoplay playsinline></video>
+        <canvas id="captureCanvas" hidden></canvas>
+        <div class="crosshair"></div>
+        <div class="hud">
+          <div class="compass">
+            <div id="compassNeedle"></div>
+          </div>
+          <div class="hud-data">
+            <div>方位角: <strong id="azimuthVal">--</strong>°</div>
+            <div>俯仰角: <strong id="pitchVal">--</strong>°</div>
+            <div>横滚角: <strong id="rollVal">--</strong>°</div>
+            <div>经纬度: <strong id="coordVal">--</strong></div>
+            <div>海拔: <strong id="altVal">--</strong>m</div>
+            <div>精度: <strong id="accVal">--</strong>m</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="field-panel">
+        <h3>调查属性</h3>
+        <div id="dynamicFields"></div>
+      </div>
+
+      <div class="camera-actions">
+        <button id="startCamera">启动相机</button>
+        <button id="captureBtn">拍照并入库</button>
+      </div>
+
+      <div class="photo-list">
+        <h3>本地记录</h3>
+        <div id="records"></div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="settingsDialog">
+    <h3>动态字段设置</h3>
+    <p>支持 text / number / select（三种类型）</p>
+    <div class="settings-row">
+      <input id="fieldName" placeholder="字段名（例如：树种）" />
+      <select id="fieldType">
+        <option value="text">文本</option>
+        <option value="number">数字</option>
+        <option value="select">下拉</option>
+      </select>
+      <input id="fieldOptions" placeholder="下拉选项（逗号分隔）" />
+      <button id="addField">添加字段</button>
+    </div>
+    <ul id="fieldList"></ul>
+    <div class="dialog-actions">
+      <button id="closeSettings">关闭</button>
+    </div>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/ol@9.2.4/dist/ol.js"></script>
+  <script src="app.js" type="module"></script>
+</body>
+</html>

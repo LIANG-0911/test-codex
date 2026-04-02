@@ -1,0 +1,141 @@
+:root {
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: #112;
+}
+body {
+  margin: 0;
+  background: #f5f7fb;
+}
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 16px;
+  background: #0f2f60;
+  color: #fff;
+}
+.topbar-actions button { margin-left: 8px; }
+.layout {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  height: calc(100vh - 62px);
+}
+.map-wrap { position: relative; }
+#map { width: 100%; height: 100%; }
+.map-tools {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgba(255,255,255,.92);
+  padding: 8px;
+  border-radius: 8px;
+}
+.camera-wrap {
+  display: grid;
+  grid-template-rows: auto auto auto auto 1fr;
+  gap: 10px;
+  padding: 10px;
+  overflow: auto;
+}
+.camera-header {
+  display: flex;
+  gap: 8px;
+}
+.camera-stage {
+  position: relative;
+  background: #000;
+  border-radius: 10px;
+  overflow: hidden;
+  min-height: 280px;
+}
+#video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.crosshair {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 30px;
+  height: 30px;
+  transform: translate(-50%, -50%);
+}
+.crosshair::before,
+.crosshair::after {
+  content: "";
+  position: absolute;
+  background: rgba(255, 0, 0, .8);
+}
+.crosshair::before { width: 30px; height: 2px; top: 14px; }
+.crosshair::after { width: 2px; height: 30px; left: 14px; }
+.hud {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  color: #fff;
+  background: rgba(0,0,0,.35);
+  border-radius: 10px;
+  padding: 8px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.compass {
+  width: 70px;
+  height: 70px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  position: relative;
+}
+#compassNeedle {
+  width: 2px;
+  height: 30px;
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  background: #ff3b30;
+  transform-origin: bottom center;
+}
+.hud-data { font-size: 12px; }
+.field-panel, .photo-list {
+  background: #fff;
+  border-radius: 8px;
+  padding: 8px;
+}
+#records {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.record-card {
+  border: 1px solid #d9def0;
+  border-radius: 8px;
+  padding: 6px;
+  background: #fafcff;
+}
+.record-card img { width: 100%; border-radius: 6px; }
+.field-row {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  margin: 5px 0;
+  align-items: center;
+}
+.settings-row {
+  display: grid;
+  grid-template-columns: 1fr 100px 1fr auto;
+  gap: 8px;
+}
+button {
+  border: none;
+  border-radius: 6px;
+  background: #2c64d7;
+  color: #fff;
+  padding: 7px 10px;
+  cursor: pointer;
+}
+button:hover { opacity: .92; }
+@media (max-width: 980px) {
+  .layout { grid-template-columns: 1fr; height: auto; }
+  .map-wrap { height: 50vh; }
+}
